@@ -11,7 +11,7 @@ Not verified: the app cannot be compiled or run in the Linux sandbox. Xamarin.Fo
 3. Set `NewsApp.Android` as the startup project and run it on an Android emulator or device (minimum API 21, target API 28).
 4. For iOS, build `NewsApp.iOS` on a Mac.
 
-Static checks performed (verified): every `.xaml`, `.csproj`, `.xml` and `.plist` file in the repo parses as well-formed XML. The shared `NewsApp` C# code compiles with the C# 8 language version, with no syntax errors and no `System.Web` references. Its only remaining errors come from Xamarin.Forms, Autofac and Newtonsoft types that are not available in this sandbox.
+Static checks performed (verified): every `.xaml`, `.csproj`, `.xml` and `.plist` file in the repo parses as well-formed XML. The shared `NewsApp` C# code was checked with the C# 8 language version against netstandard reference assemblies. It has no syntax errors and no `System.Web` references. The remaining errors all come from Xamarin.Forms, Autofac and Newtonsoft types that are not available in this sandbox, so the code is not confirmed to compile.
 
 Not verified:
 - Full compile of the shared project and both platform projects (needs Xamarin.Forms and the Android/iOS SDKs).
