@@ -1,16 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
 namespace NewsApp
 {
-    public static class Settings
+    public static partial class Settings
     {
+        // The key lives in Settings.Local.cs, which git ignores.
+        // Copy Settings.Local.cs.example to Settings.Local.cs and add your NewsAPI key.
+        static partial void LoadNewsApiKey(ref string key);
+
         public static string NewsApiKey
         {
             get
             {
-                return "5bf4f546e1c44d82a1f9043fbbcffb23";
+                string key = string.Empty;
+                LoadNewsApiKey(ref key);
+                return key;
             }
         }
     }

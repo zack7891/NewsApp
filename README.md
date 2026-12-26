@@ -20,4 +20,4 @@ Not verified:
 - Android `Resources/layout/Tabbar.xml` and `Toolbar.xml` use `android.support.*` class names, which may need to be AndroidX names for Xamarin.Forms 4.8.
 - iOS icons: the `Font Awesome 5 Free` font is not bundled in the iOS project or listed in `Info.plist` (`UIAppFonts`).
 
-Known issue: `NewsApp/Settings.cs` contains a NewsAPI key in source code. Move it out of the repo and rotate it before publishing.
+API key: copy `NewsApp/NewsApp/NewsApp/Settings.Local.cs.example` to `Settings.Local.cs` in the same folder and put your NewsAPI key in it. Git ignores that file. Without it the app builds, but requests go out with an empty key. An older key is still in this repo's history, so it has to be revoked in the NewsAPI account.

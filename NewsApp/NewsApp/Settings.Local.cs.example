@@ -1,0 +1,10 @@
+namespace NewsApp
+{
+    public static partial class Settings
+    {
+        static partial void LoadNewsApiKey(ref string key)
+        {
+            key = "YOUR_NEWSAPI_KEY";
+        }
+    }
+}
