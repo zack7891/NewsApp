@@ -21,3 +21,9 @@ Not verified:
 - iOS icons: the `Font Awesome 5 Free` font is not bundled in the iOS project or listed in `Info.plist` (`UIAppFonts`).
 
 API key: copy `NewsApp/NewsApp/NewsApp/Settings.Local.cs.example` to `Settings.Local.cs` in the same folder and put your NewsAPI key in it. Git ignores that file. Without it the app builds, but requests go out with an empty key. An older key is still in this repo's history, so it has to be revoked in the NewsAPI account.
+
+## Web version
+
+A browser version of NewsApp is available at https://zack7891.github.io/demos/news/
+
+It shows Headlines, US and World tabs built from free public RSS feeds (BBC News and NPR), so no API key is needed. A scheduled GitHub Actions workflow in the zack7891.github.io repo refreshes the headlines every 2 hours.
