@@ -1,0 +1,23 @@
+# NewsApp
+
+Xamarin.Forms news reader (Shell navigation, Autofac for dependency injection, NewsAPI.org for articles). Projects: `NewsApp` (shared code, netstandard2.0), `NewsApp.Android` and `NewsApp.iOS`.
+
+## How to build and run
+
+Not verified: the app cannot be compiled or run in the Linux sandbox. Xamarin.Forms needs Visual Studio (Windows, with the Mobile development with .NET workload) or Visual Studio for Mac, and iOS also needs macOS. The steps below are the intended steps and were not executed.
+
+1. Open `NewsApp.sln` in Visual Studio.
+2. Restore NuGet packages (Autofac 5.2.0, Newtonsoft.Json 12.0.3, PropertyChanged.Fody 3.2.9, Xamarin.Forms 4.8.0.1364, Xamarin.Essentials 1.5.3.2).
+3. Set `NewsApp.Android` as the startup project and run it on an Android emulator or device (minimum API 21, target API 28).
+4. For iOS, build `NewsApp.iOS` on a Mac.
+
+Static checks performed (verified): every `.xaml`, `.csproj`, `.xml` and `.plist` file in the repo parses as well-formed XML. The shared `NewsApp` C# code compiles with the C# 8 language version, with no syntax errors and no `System.Web` references. Its only remaining errors come from Xamarin.Forms, Autofac and Newtonsoft types that are not available in this sandbox.
+
+Not verified:
+- Full compile of the shared project and both platform projects (needs Xamarin.Forms and the Android/iOS SDKs).
+- XAML compilation (`x:Class` values were checked by reading, and two were corrected).
+- Runtime behavior: NewsAPI calls, dependency injection resolution, Shell navigation, and layout on a device.
+- Android `Resources/layout/Tabbar.xml` and `Toolbar.xml` use `android.support.*` class names, which may need to be AndroidX names for Xamarin.Forms 4.8.
+- iOS icons: the `Font Awesome 5 Free` font is not bundled in the iOS project or listed in `Info.plist` (`UIAppFonts`).
+
+Known issue: `NewsApp/Settings.cs` contains a NewsAPI key in source code. Move it out of the repo and rotate it before publishing.

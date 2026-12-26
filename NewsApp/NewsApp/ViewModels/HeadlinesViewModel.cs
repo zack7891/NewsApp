@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Threading.Tasks;
-using System.Web;
+using System.Net;
 using System.Windows.Input;
 using Xamarin.Forms;
 
@@ -41,7 +41,7 @@ namespace NewsApp.ViewModels
             new Command(async (selectedItem) =>
             {
                 var selectedArticle = selectedItem as Article;
-                var url = HttpUtility.UrlEncode(selectedArticle.Url);
+                var url = WebUtility.UrlEncode(selectedArticle.Url);
                 await Navigation.NavigateTo($"articleview?url={url}");
         });
     }

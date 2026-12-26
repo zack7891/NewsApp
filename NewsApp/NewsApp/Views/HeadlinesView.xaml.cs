@@ -1,4 +1,5 @@
 ﻿using System;
+using NewsApp.ViewModels;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -25,7 +26,7 @@ namespace NewsApp.Views
         }
         private async Task Initialize(string scope)
         {
-            var viewModel = Resolver.Resolve<HeadlinesView>();
+            var viewModel = Resolver.Resolve<HeadlinesViewModel>();
             BindingContext = viewModel;
             await viewModel.Initialize(scope);
         }

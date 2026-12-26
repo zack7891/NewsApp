@@ -16,7 +16,7 @@ namespace NewsApp
             containerBuilder.RegisterType<MainShell>();
 
             
-            containerBuilder.RegisterAssemblyTypes(typeof(App).Assembly).Where(x => x.IsSubclassOf(typeof(ViewModel)));
+            containerBuilder.RegisterAssemblyTypes(typeof(App).Assembly).Where(x => x.IsSubclassOf(typeof(ViewModel))).AsSelf();
             var container = containerBuilder.Build();
             Resolver.Initialize(container);
         }

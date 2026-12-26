@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using System.Web;
+using System.Net;
 
 using Xamarin.Forms;
 using Xamarin.Forms.Xaml;
@@ -19,7 +19,7 @@ namespace NewsApp.Views
             {
                 BindingContext = new UrlWebViewSource
                 {
-                    Url = HttpUtility.UrlDecode(value)
+                    Url = WebUtility.UrlDecode(value)
                 };
             }
         }

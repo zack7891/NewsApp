@@ -18,8 +18,8 @@ namespace NewsApp.Services
             var webclient = new WebClient();
             var json = await 
                 webclient.DownloadDataTaskAsync(url);
-            string bitJson = BitConverter.ToString(json);
-            return JsonConvert.DeserializeObject<NewsResult>(bitJson);
+            string jsonText = Encoding.UTF8.GetString(json);
+            return JsonConvert.DeserializeObject<NewsResult>(jsonText);
         }
         private string GetUrl (NewsScope scope)
         {
